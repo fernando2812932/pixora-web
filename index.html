@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1312">
+  <meta name="description" content="PIXORA Studio: diseña pixel art, organiza capas, calca tus dibujos a mano, anima sprites y exporta GIF y spritesheets para tus videojuegos 2D.">
+  <meta property="og:title" content="PIXORA Studio — Pixel Art · Sprite Animation">
+  <meta property="og:description" content="Del primer píxel al mundo del juego. Diseña, calca, anima y exporta tus recursos 2D.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/pixora-app.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>PIXORA Studio — Pixel Art · Sprite Animation</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="PIXORA Studio, inicio">
+      <img src="logo.svg" alt="" class="brand-mark">
+      <span class="brand-copy"><strong>PIXORA</strong><small>STUDIO</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#interfaz">Interfaz</a>
+      <a href="#calco">Calco</a>
+      <a href="#caracteristicas">Herramientas</a>
+      <a href="#atajos">Atajos</a>
+      <a href="#flujo">Cómo funciona</a>
+      <a href="#motores">Motores</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">FAQ</a>
+    </nav>
+    <a class="header-cta" href="#descarga">Descargar <span>↗</span></a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section-wrap" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> PIXEL ART · SPRITE ANIMATION</div>
+        <h1>Del primer píxel<br>al <span>mundo del juego.</span></h1>
+        <p class="hero-lead">Dibuja pixel art, calca tus dibujos a mano, anima por fotogramas y exporta GIF y spritesheets listos para tu motor de videojuegos.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#interfaz">Ver el programa <span>→</span></a>
+          <a class="button button-ghost" href="#calco">Probar el calco</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✦</span> Un espacio creativo para artistas y desarrolladores indie.</div>
+      </div>
+
+      <figure class="hero-shot">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <button class="shot-open" type="button" data-lightbox aria-label="Ampliar la captura de PIXORA Studio">
+          <picture>
+            <source srcset="assets/pixora-app.webp" type="image/webp">
+            <img src="assets/pixora-app.png" width="1916" height="1012" fetchpriority="high"
+                 alt="Captura real de PIXORA Studio: paletas a la izquierda, lienzo en el centro, herramientas y capas a la derecha y línea de tiempo abajo">
+          </picture>
+        </button>
+        <span class="chip chip-a"><i></i> Paletas propias</span>
+        <span class="chip chip-b"><i></i> Imagen de referencia</span>
+        <span class="chip chip-c"><i></i> Línea de tiempo</span>
+      </figure>
+    </section>
+
+    <!-- DATOS RÁPIDOS -->
+    <section class="facts section-wrap" aria-label="Resumen de PIXORA Studio">
+      <div class="fact"><b>14</b><span>herramientas de dibujo, selección y forma</span></div>
+      <div class="fact"><b>5</b><span>formatos de paleta que puedes importar</span></div>
+      <div class="fact"><b>GIF + PNG</b><span>exporta animaciones y spritesheets</span></div>
+      <div class="fact"><b>1 min</b><span>de tutorial guiado sobre el propio programa</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Especialidades de PIXORA Studio">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item"><i class="ticker-icon">▦</i><span><b>PIXEL ART</b><small>ARTE PÍXEL A PÍXEL</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">▣</i><span><b>SPRITE DESIGN</b><small>DISEÑO DE PERSONAJES</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">▶</i><span><b>FRAME ANIMATION</b><small>ANIMACIÓN POR FOTOGRAMAS</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">◇</i><span><b>GAME ASSETS</b><small>RECURSOS PARA VIDEOJUEGOS</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">↗</i><span><b>SPRITESHEET EXPORT</b><small>EXPORTACIÓN DE SPRITES</small></span></span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item"><i class="ticker-icon">▦</i><span><b>PIXEL ART</b><small>ARTE PÍXEL A PÍXEL</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">▣</i><span><b>SPRITE DESIGN</b><small>DISEÑO DE PERSONAJES</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">▶</i><span><b>FRAME ANIMATION</b><small>ANIMACIÓN POR FOTOGRAMAS</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">◇</i><span><b>GAME ASSETS</b><small>RECURSOS PARA VIDEOJUEGOS</small></span></span>
+          <span class="ticker-item"><i class="ticker-icon">↗</i><span><b>SPRITESHEET EXPORT</b><small>EXPORTACIÓN DE SPRITES</small></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERFAZ REAL -->
+    <section class="product-showcase section-pad" id="interfaz">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">ASÍ SE VE PIXORA POR DENTRO</div><h2>Diseña con control.<br><span>Anima con intención.</span></h2></div>
+          <p>Esta es la interfaz real del programa. Elige una zona y te la acercamos: paletas, herramientas, capas, referencia y línea de tiempo en una sola ventana.</p>
+        </div>
+        <div class="showcase-layout" id="showcase">
+          <div class="showcase-tabs" role="tablist" aria-label="Zonas de PIXORA Studio">
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-view="0,0,1916,1012" data-spots="" data-labels=""
+              data-caption="Paletas a la izquierda, lienzo en el centro, herramientas y capas a la derecha y línea de tiempo abajo: todo en una sola ventana."><span>01</span><b>Espacio de trabajo</b><small>Vista general</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,100,780,730" data-spots="2,108,186,700" data-labels="Paleta, color activo y Mis paletas"
+              data-caption="Elige colores de la paleta, crea paletas propias con el selector de colores o importa las que descargues: .gpl, .hex, .pal, .json, .ase o una imagen."><span>02</span><b>Dibujo y color</b><small>Paletas y pincel</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="1170,100,746,560" data-spots="1718,112,196,404" data-labels="Herramientas y opciones de dibujo"
+              data-caption="Pincel, borrador, selección, lazo, varita, figuras, degradado, bote de pintura y cuentagotas, con simetría horizontal y vertical y vista mosaico."><span>03</span><b>Herramientas</b><small>Dibujo, formas y selección</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="1170,440,746,572" data-spots="1718,524,196,64;1718,602,196,212" data-labels="Capas|Imagen de referencia"
+              data-caption="Organiza el dibujo por capas y carga una imagen de referencia: muéstrala sobre el lienzo y baja su opacidad para calcarla."><span>04</span><b>Capas y referencia</b><small>Guía con opacidad</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,40,1916,972" data-spots="0,822,1916,190;395,60,640,40" data-labels="Línea de tiempo|FPS, piel de cebolla y modo"
+              data-caption="Organiza los fotogramas, ajusta su duración, reproduce la secuencia y usa la piel de cebolla para seguir el movimiento."><span>05</span><b>Animación</b><small>Fotogramas y tiempos</small></button>
+          </div>
+
+          <div class="shot-window">
+            <div class="shot-bar">
+              <span><i class="shot-dot"></i> Captura real · PIXORA Studio</span>
+              <button type="button" class="shot-zoom" data-lightbox>Ampliar ⤢</button>
+            </div>
+            <div class="shot-view" id="shotView">
+              <div class="shot-stage" id="shotStage">
+                <picture>
+                  <source srcset="assets/pixora-app.webp" type="image/webp">
+                  <img src="assets/pixora-app.png" width="1916" height="1012" loading="lazy" decoding="async" alt="Interfaz real de PIXORA Studio">
+                </picture>
+                <svg class="spot-layer" id="spotLayer" viewBox="0 0 1916 1012" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <div class="shot-labels" id="shotLabels" aria-hidden="true"></div>
+            </div>
+            <div class="shot-caption" id="shotCaption">Paletas a la izquierda, lienzo en el centro, herramientas y capas a la derecha y línea de tiempo abajo: todo en una sola ventana.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO DE CALCO -->
+    <section class="section-wrap trace-section section-pad" id="calco">
+      <div class="section-heading">
+        <div><div class="eyebrow">IMAGEN DE REFERENCIA</div><h2>Calca tus dibujos<br><span>a mano.</span></h2></div>
+        <p>Carga la foto o el escaneo de un dibujo, baja su opacidad y píxelalo encima, trazo a trazo. Prueba la demo: mueve la barra y pulsa «Calcar».</p>
+      </div>
+
+      <div class="trace-demo" id="traceDemo">
+        <div class="trace-card">
+          <div class="trace-label"><span>01</span> Tu dibujo a mano</div>
+          <div class="paper"><svg id="paperSketch" viewBox="-0.5 -0.5 17 17" role="img" aria-label="Boceto a mano de un fantasma sonriente"></svg></div>
+          <p class="trace-help">Dibújalo en papel, escanéalo o tómale una foto y cárgalo desde el panel «Imagen de referencia».</p>
+        </div>
+        <div class="trace-arrow" aria-hidden="true">→</div>
+        <div class="trace-card">
+          <div class="trace-label"><span>02</span> Calcado en PIXORA</div>
+          <div class="trace-board">
+            <canvas id="pixelLayer" width="16" height="16" aria-label="Capa de píxeles"></canvas>
+            <svg id="refSketch" viewBox="-0.5 -0.5 17 17" aria-hidden="true"></svg>
+          </div>
+          <div class="trace-controls">
+            <label class="trace-slider">
+              <span>Opacidad de la referencia <output id="traceOut">45%</output></span>
+              <input type="range" id="traceOpacity" min="0" max="100" value="45" aria-label="Opacidad de la referencia">
+            </label>
+            <div class="trace-buttons">
+              <button type="button" class="button button-primary small" id="traceRun">▶ Calcar</button>
+              <button type="button" class="button button-ghost small" id="traceReset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section class="section-wrap ecosystem section-pad" id="ecosistema">
+      <div class="section-heading">
+        <div><div class="eyebrow">UN ECOSISTEMA CREATIVO</div><h2>Todo empieza en<br><span>un lienzo.</span></h2></div>
+        <p>PIXORA reúne las herramientas esenciales para construir recursos gráficos 2D: desde el boceto inicial hasta la exportación de tus sprites y animaciones.</p>
+      </div>
+      <div class="feature-grid" id="caracteristicas">
+        <article class="feature-card feature-large">
+          <div class="feature-icon">▦</div><span class="card-index">01 / CREATE</span>
+          <h3>Dibuja píxel a píxel</h3>
+          <p>Trabaja sobre un lienzo con herramientas de dibujo, formas, degradado, selección, lazo y varita, además de simetría y vista mosaico para construir cada detalle.</p>
+          <div class="mini-palette"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">▱</div><span class="card-index">02 / ORGANIZE</span>
+          <h3>Capas y referencias</h3>
+          <p>Organiza tu trabajo por capas y carga una imagen de referencia con opacidad ajustable para calcar y construir sprites con precisión.</p>
+          <div class="layer-stack"><span>REFERENCIA.png <b>35%</b></span><span>Capa 2 <b>100%</b></span><span>Capa 1 <b>100%</b></span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">▤</div><span class="card-index">03 / ANIMATE</span>
+          <h3>Anima fotograma a fotograma</h3>
+          <p>Controla la secuencia desde la línea de tiempo, ajusta la duración de cada fotograma y usa la piel de cebolla como guía de movimiento.</p>
+          <div class="frame-strip"><i>01</i><i>02</i><i class="active">03</i><i>04</i><i>05</i><i>06</i></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◐</div><span class="card-index">04 / COLOR</span>
+          <h3>Paletas a tu medida</h3>
+          <p>Crea tus propias paletas con el selector de colores o importa las que descargues de cualquier página. Quedan guardadas para tu próxima sesión.</p>
+          <div class="format-chips"><b>.gpl</b><b>.hex</b><b>.pal</b><b>.json</b><b>.ase</b><b>imagen</b></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">✦</div><span class="card-index">05 / LEARN</span>
+          <h3>Tutorial guiado</h3>
+          <p>La primera vez que abres PIXORA, un recorrido señala sobre el propio programa dónde está cada botón. Lo saltas cuando quieras y puedes repetirlo desde Ayuda.</p>
+          <div class="tour-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="feature-card feature-wide">
+          <div class="wide-copy">
+            <div class="feature-icon">↗</div><span class="card-index">06 / EXPORT</span>
+            <h3>Prepara tus recursos para videojuegos</h3>
+            <p>Exporta un spritesheet con el JSON de sus fotogramas o una animación GIF desde la barra superior. Guarda tu proyecto (.pfs) para seguir editando cuando quieras.</p>
+          </div>
+          <div class="export-preview">
+            <div class="file-chip"><span class="file-type">PNG</span><span>spritesheet.png<small>Imagen con transparencia</small></span><b>✓</b></div>
+            <div class="file-chip"><span class="file-type json">JSON</span><span>spritesheet.json<small>Datos de los fotogramas</small></span><b>✓</b></div>
+            <div class="file-chip"><span class="file-type gif">GIF</span><span>animacion.gif<small>Vista previa animada</small></span><b>✓</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ATAJOS -->
+    <section class="shortcuts-section section-pad" id="atajos">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">TECLADO</div><h2>Dibuja sin soltar<br><span>el teclado.</span></h2></div>
+          <p>Cambia de herramienta con una sola tecla y mantén el ritmo mientras dibujas.</p>
+        </div>
+        <div class="keys-grid">
+          <div class="keys-group"><h3>Herramientas</h3>
+            <ul>
+              <li><kbd>B</kbd> Pincel</li><li><kbd>E</kbd> Borrador</li><li><kbd>L</kbd> Línea</li>
+              <li><kbd>U</kbd> Rectángulo</li><li><kbd>⇧</kbd><kbd>U</kbd> Cuadrado</li><li><kbd>O</kbd> Elipse</li>
+              <li><kbd>⇧</kbd><kbd>O</kbd> Círculo</li><li><kbd>G</kbd> Relleno</li><li><kbd>I</kbd> Cuentagotas</li>
+              <li><kbd>Q</kbd> Lazo</li><li><kbd>W</kbd> Varita</li><li><kbd>D</kbd> Degradado</li>
+            </ul>
+          </div>
+          <div class="keys-group"><h3>Proyecto</h3>
+            <ul><li><kbd>Ctrl</kbd><kbd>N</kbd> Nuevo</li><li><kbd>Ctrl</kbd><kbd>O</kbd> Abrir</li><li><kbd>Ctrl</kbd><kbd>S</kbd> Guardar</li></ul>
+            <h3 class="spaced">Animación</h3>
+            <ul><li><kbd>F6</kbd> Duplicar fotograma</li></ul>
+          </div>
+          <div class="keys-group"><h3>Vista</h3>
+            <ul><li><kbd>Ctrl</kbd><kbd>+</kbd> Acercar</li><li><kbd>Ctrl</kbd><kbd>−</kbd> Alejar</li><li><kbd>Ctrl</kbd><kbd>0</kbd> Ajustar al área</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section section-pad" id="flujo">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">DE LA IDEA A LA IMPLEMENTACIÓN</div><h2>Un flujo de trabajo<br><span>directo y flexible.</span></h2></div>
+          <p>Crea tus recursos en PIXORA y llévalos al proyecto de juego que estés desarrollando. Tú decides cómo organizar e implementar cada animación.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-number">01</span><div class="step-line"></div><h3>Diseña</h3><p>Crea personajes, objetos, tiles y elementos visuales en el lienzo, o calca un dibujo tuyo.</p></div>
+          <div class="step"><span class="step-number">02</span><div class="step-line"></div><h3>Anima</h3><p>Construye movimientos con fotogramas y configura sus tiempos.</p></div>
+          <div class="step"><span class="step-number">03</span><div class="step-line"></div><h3>Exporta</h3><p>Genera spritesheets con su JSON, o animaciones GIF.</p></div>
+          <div class="step"><span class="step-number">04</span><div class="step-line"></div><h3>Integra</h3><p>Importa los recursos en tu motor y configura su reproducción.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap engines section-pad" id="motores">
+      <div class="section-heading">
+        <div><div class="eyebrow">TU ARTE. TU MOTOR.</div><h2>Creado para encajar<br>en <span>tu ecosistema.</span></h2></div>
+        <p>Los formatos de imagen exportados permiten trabajar con distintos motores y herramientas. La configuración final de importación se realiza dentro de cada motor.</p>
+      </div>
+      <div class="engine-grid">
+        <div class="engine-card"><div class="engine-symbol unity">U</div><div><strong>Unity</strong><small>Sprites · 2D Animation</small></div><span>↗</span></div>
+        <div class="engine-card"><div class="engine-symbol godot">G</div><div><strong>Godot</strong><small>Sprite2D · AnimatedSprite2D</small></div><span>↗</span></div>
+        <div class="engine-card"><div class="engine-symbol unreal">U</div><div><strong>Unreal Engine</strong><small>Textures · Paper 2D</small></div><span>↗</span></div>
+        <div class="engine-card"><div class="engine-symbol gamemaker">M</div><div><strong>GameMaker</strong><small>Sprites · Image strips</small></div><span>↗</span></div>
+        <div class="engine-card"><div class="engine-symbol construct">C</div><div><strong>Construct</strong><small>Sprite objects</small></div><span>↗</span></div>
+        <div class="engine-card"><div class="engine-symbol custom">＋</div><div><strong>Otros flujos</strong><small>PNG · GIF</small></div><span>↗</span></div>
+      </div>
+      <p class="engine-disclaimer">PIXORA exporta recursos en formatos ampliamente utilizados. Los pasos de importación pueden variar según el motor y la versión.</p>
+    </section>
+
+    <section class="section-wrap plans section-pad" id="planes">
+      <div class="section-heading">
+        <div><div class="eyebrow">PLANES</div><h2>Pruébalo gratis.<br><span>Desbloquéalo todo</span> cuando quieras.</h2></div>
+        <p>Empieza con 3 días de prueba: usas todas las herramientas y guardas tus proyectos. Cuando compres la versión completa, tus proyectos siguen ahí y desbloqueas la exportación.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan-card">
+          <div class="plan-tag">PRUEBA</div>
+          <h3>Gratis</h3>
+          <div class="plan-price"><b>$0</b><small>3 días de prueba</small></div>
+          <ul class="plan-list">
+            <li class="yes">Todas las herramientas de dibujo, capas y animación</li>
+            <li class="yes">Línea de tiempo, piel de cebolla y vista previa</li>
+            <li class="yes">Guardar y abrir tus proyectos (.pfs)</li>
+            <li class="no">Exportar PNG, GIF, spritesheet, tileset y paquetes</li>
+            <li class="no">Después de los 3 días el programa se bloquea hasta comprar</li>
+          </ul>
+          <a class="button button-ghost plan-btn" href="#descarga">Descargar y probar</a>
+        </article>
+        <article class="plan-card plan-featured">
+          <div class="plan-tag plan-tag-hot">COMPLETA</div>
+          <h3>PIXORA Studio</h3>
+          <div class="plan-price"><b>$ — USD</b><small>pago único · licencia de por vida</small></div>
+          <ul class="plan-list">
+            <li class="yes">Todo lo de la versión gratuita, sin límite de tiempo</li>
+            <li class="yes"><b>Exportar</b> PNG, GIF, secuencia PNG y spritesheet con JSON</li>
+            <li class="yes">Exportar tileset y paquete para motores (Unity, Godot…)</li>
+            <li class="yes">Repetir la última exportación con un clic</li>
+            <li class="yes">Tus proyectos guardados se abren y exportan al instante</li>
+          </ul>
+          <!-- ENLACE DE COMPRA: pon aquí la dirección de tu servidor de licencias (termina en /comprar) -->
+          <a class="button button-primary plan-btn" id="buyButton" href="https://TU-SERVIDOR.com/comprar">Comprar versión completa <span>→</span></a>
+          <p class="plan-note">Recibirás una clave de licencia. En el programa: <b>Ayuda → License / Activate</b> y pega tu clave.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-section section-pad" id="preguntas">
+      <div class="section-wrap faq-layout">
+        <div><div class="eyebrow">PREGUNTAS FRECUENTES</div><h2>Lo esencial,<br><span>sin complicaciones.</span></h2><p class="faq-intro">Información práctica para entender el propósito de PIXORA Studio y cómo se integra en tu proceso de desarrollo.</p></div>
+        <div class="faq-list">
+          <details open><summary>¿PIXORA es un motor de videojuegos?<span>＋</span></summary><p>No. PIXORA Studio está enfocado en crear y animar recursos gráficos 2D. Después puedes importar esos archivos al motor de videojuegos que utilices.</p></details>
+          <details><summary>¿Para qué sirve la imagen de referencia?<span>＋</span></summary><p>Permite cargar la foto o el escaneo de un dibujo, mostrarlo sobre el lienzo y bajar su opacidad para usarlo como guía mientras dibujas y lo conviertes a píxeles.</p></details>
+          <details><summary>¿Puedo usar paletas de otras páginas?<span>＋</span></summary><p>Sí. Desde «Mis paletas» puedes importar archivos .gpl, .hex, .pal, .json, .ase o una imagen con los colores. También puedes crear una paleta propia eligiendo los colores con el selector.</p></details>
+          <details><summary>¿Cómo aprendo a usarlo?<span>＋</span></summary><p>La primera vez que abres el programa aparece un tutorial guiado que señala cada botón en la propia interfaz. Puedes saltarlo y repetirlo cuando quieras desde el menú Ayuda.</p></details>
+          <details><summary>¿Puedo usar mis sprites en distintos motores?<span>＋</span></summary><p>Los formatos de imagen como PNG y GIF pueden utilizarse en diferentes herramientas. La importación de spritesheets se configura según las funciones de cada motor.</p></details>
+          <details><summary>¿Qué incluye la versión gratuita?<span>＋</span></summary><p>Durante 3 días puedes usar todas las herramientas y guardar tus proyectos. Lo único que no puedes hacer es exportar. Al terminar la prueba el programa te avisa y te lleva a esta página para comprar la versión completa.</p></details>
+          <details><summary>¿Pierdo mis proyectos si se acaba la prueba?<span>＋</span></summary><p>No. Tus proyectos quedan guardados en tu computador. Cuando compras y activas la versión completa, los abres y los exportas.</p></details>
+          <details><summary>¿Cómo activo la versión completa?<span>＋</span></summary><p>Después de comprar recibes una clave de licencia. En PIXORA Studio abre <b>Ayuda → License / Activate…</b>, pega la clave y pulsa Activar. Se desbloquea todo al instante, sin reinstalar.</p></details>
+          <details><summary>¿Ya puedo descargar el instalador?<span>＋</span></summary><p>Sí. Pulsa «Descargar prueba gratis» en la sección de descarga: se baja un único archivo .exe. Tienes 3 días con todas las funciones y puedes guardar tus proyectos; para exportar necesitas la versión completa.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section section-pad" id="descarga">
+      <div class="download-panel">
+        <div class="download-glow"></div>
+        <div class="download-copy">
+          <div class="eyebrow"><span class="live-dot"></span> PIXORA STUDIO</div>
+          <h2>Tu próximo mundo<br>empieza <span>con un píxel.</span></h2>
+          <p>Prepara tus ideas, diseña tus sprites y construye animaciones listas para formar parte de tu próximo videojuego.</p>
+          <div class="trial-note">
+            <strong>Esta es una prueba gratuita de 3 días</strong>
+            <ul>
+              <li>Tienes <b>todas las funciones</b> del programa durante 3 días.</li>
+              <li>Puedes <b>guardar tus proyectos</b>: no se pierden al comprar.</li>
+              <li>Para <b>exportar</b> (PNG, GIF, spritesheets, tilesets…) necesitas la <b>versión completa</b>.</li>
+              <li>Al comprarla recibes una clave por correo y se desbloquea todo.</li>
+            </ul>
+          </div>
+          <a class="button button-download" id="downloadButton" href="https://github.com/fernando2812932/pixora-web/releases/latest/download/PixoraStudio.exe">
+            <span class="download-icon">↓</span> Descargar prueba gratis (.exe) <small>WINDOWS</small>
+          </a>
+          <div class="download-caption">Gratis · 3 días con todo · Windows 10/11 · <a href="#planes">Ver versión completa</a></div>
+        </div>
+        <div class="download-brand">
+          <img src="logo.svg" alt="Logo de PIXORA" class="download-logo">
+          <div class="download-wordmark">PIXORA<small>STUDIO</small></div>
+          <div class="download-tagline">PIXEL ART · SPRITE ANIMATION</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><img src="logo.svg" alt="" class="brand-mark"><span class="brand-copy"><strong>PIXORA</strong><small>STUDIO</small></span></a>
+    <span>PIXEL ART · SPRITE ANIMATION</span>
+    <span>© <span id="year"></span> PIXORA Studio. Hecho para crear.</span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada de PIXORA Studio">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
+    <img src="assets/pixora-app.png" alt="Captura ampliada de la interfaz de PIXORA Studio" width="1916" height="1012">
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

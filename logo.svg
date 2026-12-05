@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PIXORA mark">
+  <defs>
+    <linearGradient id="g" x1="18" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5F3D9"/><stop offset="1" stop-color="#54C6A7"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 15h54l26 26v72H24z" fill="#14231F" stroke="#315A4B" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M78 15v27h26" fill="none" stroke="#315A4B" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="url(#g)">
+    <rect x="39" y="48" width="16" height="16" rx="2"/>
+    <rect x="57" y="48" width="16" height="16" rx="2"/>
+    <rect x="75" y="48" width="16" height="16" rx="2"/>
+    <rect x="39" y="66" width="16" height="16" rx="2"/>
+    <rect x="75" y="66" width="16" height="16" rx="2"/>
+    <rect x="39" y="84" width="16" height="16" rx="2"/>
+    <rect x="57" y="84" width="16" height="16" rx="2"/>
+    <rect x="75" y="84" width="16" height="16" rx="2"/>
+  </g>
+  <rect x="57" y="66" width="16" height="16" rx="2" fill="#E8C68C"/>
+</svg>

@@ -1,0 +1,30 @@
+PIXORA Studio - sitio web
+=========================
+Abre index.html en el navegador (o sube toda la carpeta a tu hosting).
+
+Archivos
+  index.html        Estructura de la pagina
+  styles.css        Estilos
+  script.js         Interacciones (zoom sobre la captura real, demo de calco, lightbox, menu)
+  logo.svg          Logo
+  assets/pixora-app.png / .webp   Captura real del programa
+
+Para cambiar la captura del programa
+  Reemplaza assets/pixora-app.png y assets/pixora-app.webp por tu nueva captura.
+  Las zonas resaltadas en la seccion "Interfaz" usan coordenadas (en pixeles) de una captura
+  de 1916 x 1012: estan en los atributos data-view y data-spots de los botones .showcase-tab
+  de index.html. Si usas otra captura de distinto tamano o distribucion, ajusta esos valores.
+
+Boton de descarga
+  Esta deshabilitado a proposito hasta que exista el instalador. Cuando lo tengas, quita
+  disabled del boton #downloadButton y ponle el enlace al .exe.
+
+
+Planes y compra (nuevo)
+  Seccion #planes: version gratuita (3 dias de prueba, sin exportar) y version completa.
+  - Precio: en index.html busca "$ — USD" y pon tu precio.
+  - Enlace de compra: en index.html busca id="buyButton" y cambia https://TU-SERVIDOR.com/comprar por la
+    dirección real de tu servidor de licencias (ver servidor-licencias/LEEME_SERVIDOR.txt).
+  - En el programa (app.py), cambia PIXORA_WEB_URL por la direccion de esta pagina. El boton "Comprar versión
+    completa" del programa abre PIXORA_WEB_URL + "/#planes".
+  - La clave se genera y se envía sola al comprar (servidor de licencias). generar_licencias.py queda para claves manuales.
