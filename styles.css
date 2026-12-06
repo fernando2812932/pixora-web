@@ -369,10 +369,11 @@ kbd{display:inline-grid;place-items:center;min-width:27px;height:27px;padding:0 
 
 /* ---------- Cabecera: botón Comprar ---------- */
 .header-actions{display:flex;gap:10px;align-items:center}
-.header-buy{background:var(--mint);color:#092019;border-color:var(--mint)}
-.header-buy:hover{background:var(--mint2)}
-.button-buy{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0 0;padding:15px 22px;border-radius:10px;border:1px solid var(--line-strong);color:var(--mint);font:600 14px var(--display);transition:.2s}
-.button-buy:hover{background:var(--mint);color:#092019}
+.header-buy{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#8defd3,#4fd1ae);color:#08231b;border-color:transparent;box-shadow:0 6px 20px rgba(117,224,196,.28),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden}
+.header-buy svg{flex:none;transition:transform .25s}
+.header-buy:hover{background:linear-gradient(135deg,#b0f5df,#75e0c4);color:#08231b;transform:translateY(-1px);box-shadow:0 10px 26px rgba(117,224,196,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.header-buy:hover svg{transform:translateX(2px) rotate(-8deg)}
+.header-buy:active{transform:translateY(0)}
 
 /* ---------- DOC ---------- */
 .docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
