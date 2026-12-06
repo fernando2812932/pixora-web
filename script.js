@@ -138,6 +138,76 @@
     once.observe(demo);
   } else { demo.classList.add('drawn'); run(); }
 
+  /* ---------- Demo de sombreado ---------- */
+  (() => {
+    const base = $('#shadeBase'), layer = $('#shadeLayer'), cur = $('#shadeCursor'), sd = $('#shadeDemo');
+    if (!base || !layer || !sd) return;
+    const bctx = base.getContext('2d'), lctx = layer.getContext('2d');
+    const strength = $('#shadeStrength'), sOut = $('#shadeOut'), hueBox = $('#shadeHue'), runB = $('#shadeRun'), resB = $('#shadeReset'), note = $('#shadeNote');
+    const segs = $$('.shade-seg button', sd);
+    const BASE = [79, 159, 216];
+    const toHsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0;
+      if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; };
+    const toRgb = ([h, s, l]) => { h = ((h % 360) + 360) % 360; const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2; let r = 0, g = 0, b = 0;
+      if (h < 60) [r, g, b] = [c, x, 0]; else if (h < 120) [r, g, b] = [x, c, 0]; else if (h < 180) [r, g, b] = [0, c, x]; else if (h < 240) [r, g, b] = [0, x, c]; else if (h < 300) [r, g, b] = [x, 0, c]; else [r, g, b] = [c, 0, x];
+      return [r, g, b].map(v => Math.round((v + m) * 255)); };
+    const towards = (h, t, amt) => { let d = ((t - h + 540) % 360) - 180; return h + Math.sign(d) * Math.min(Math.abs(d), amt); };
+    let pix = [];
+    function build() {
+      pix = [];
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+        const nx = (x - 7.5) / 6.9, ny = (y - 7.5) / 6.9;
+        if (nx * nx + ny * ny > 1) continue;
+        const d = (-nx - ny) / Math.SQRT2;
+        pix.push({ x, y, d, hsl: toHsl(BASE) });
+      }
+    }
+    function draw() {
+      lctx.clearRect(0, 0, 16, 16);
+      pix.forEach(p => { const [r, g, b] = toRgb(p.hsl); lctx.fillStyle = `rgb(${r},${g},${b})`; lctx.fillRect(p.x, p.y, 1, 1); });
+    }
+    function drawBase() { bctx.clearRect(0, 0, 16, 16); bctx.fillStyle = `rgb(${BASE})`; pix.forEach(p => bctx.fillRect(p.x, p.y, 1, 1)); }
+    let mode = 'light', timers = [], busy = false;
+    const steps = (p, m) => m === 'light' ? (p.d > .55 ? 2 : p.d > .15 ? 1 : 0) : (p.d < -.6 ? 2 : p.d < -.2 ? 1 : 0);
+    function apply(p, m) {
+      const n = steps(p, m); if (!n) return false;
+      const k = Math.min(.9, strength.value / 100 * (m === 'light' ? 1 : .55) * n);
+      let [h, s, l] = p.hsl;
+      if (m === 'light') { l = l + (1 - l) * k; if (hueBox.checked) { h = towards(h, 55, 30 * k); s = Math.max(.15, s - .12 * k); } }
+      else { l = Math.max(.14, l * (1 - k)); if (hueBox.checked) { h = towards(h, 262, 30 * k); s = Math.min(1, s + .10 * k); } }
+      p.hsl = [h, s, l]; return true;
+    }
+    function place(p) { cur.style.left = (6 + 88 * (p.x + .5) / 16) + '%'; cur.style.top = (6 + 88 * (p.y + .5) / 16) + '%'; }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+    function setMode(m) {
+      mode = m; segs.forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+    }
+    function sweep(m, done) {
+      busy = true; runB.disabled = true;
+      const list = pix.filter(p => steps(p, m)).sort((a, b) => m === 'light' ? (a.x + a.y) - (b.x + b.y) : (b.x + b.y) - (a.x + a.y));
+      note.textContent = m === 'light' ? 'Aclarar: la luz sube y el tono se calienta hacia el amarillo.' : 'Oscurecer: la sombra baja y el tono se enfría hacia el violeta.';
+      if (reduceMotion) { list.forEach(p => apply(p, m)); draw(); busy = false; runB.disabled = false; done && done(); return; }
+      cur.classList.add('on');
+      const per = 2;
+      for (let i = 0; i < list.length; i += per) timers.push(setTimeout(() => {
+        const chunk = list.slice(i, i + per); chunk.forEach(p => apply(p, m)); place(chunk[0]); draw();
+        if (i + per >= list.length) timers.push(setTimeout(() => { cur.classList.remove('on'); busy = false; runB.disabled = false; done && done(); }, 160));
+      }, (i / per) * 38));
+    }
+    function reset() { clearTimers(); cur.classList.remove('on'); build(); draw(); busy = false; runB.disabled = false; note.textContent = 'Pasa varias veces por el mismo sitio y el efecto se acumula, igual que en el programa.'; }
+    segs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    strength.addEventListener('input', () => { sOut.textContent = strength.value + '%'; });
+    runB.addEventListener('click', () => { if (!busy) sweep(mode); });
+    resB.addEventListener('click', reset);
+    build(); drawBase(); draw();
+    if ('IntersectionObserver' in window) {
+      const once = new IntersectionObserver(es => {
+        if (es[0].isIntersecting) { once.disconnect(); setTimeout(() => { if (busy) return; setMode('light'); sweep('light', () => { setMode('dark'); sweep('dark'); }); }, reduceMotion ? 0 : 700); }
+      }, { threshold: 0.4 });
+      once.observe(sd);
+    }
+  })();
+
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox');
   $$('[data-lightbox]').forEach(b => b.addEventListener('click', () => lb.showModal?.()));

@@ -385,3 +385,16 @@ kbd{display:inline-grid;place-items:center;min-width:27px;height:27px;padding:0 
 .pv-card span{display:block;font-size:13px;line-height:1.7;color:#9eafa9}
 @media (max-width:900px){.pv-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.pv-grid{grid-template-columns:1fr}}
+
+
+/* ---------- Demo de sombreado ---------- */
+.shade-cursor{position:absolute;width:13.2%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0006;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:left .05s linear,top .05s linear,opacity .2s}
+.shade-cursor.on{opacity:.95}
+.shade-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0f1614;border:1px solid var(--line);border-radius:10px;padding:4px}
+.shade-seg button{font:600 13px var(--display);color:#aebdb8;background:transparent;border:0;border-radius:7px;padding:9px 10px;cursor:pointer;transition:background .15s,color .15s}
+.shade-seg button:hover{color:#e8f2ed}
+.shade-seg button.on{background:var(--mint);color:#0b1210}
+.shade-check{display:flex;align-items:center;gap:9px;font-size:13px;color:#cfe0da;cursor:pointer}
+.shade-check input{accent-color:var(--mint);width:16px;height:16px}
+.shade-check small{color:#8fa39b;font-size:11px}
+.shade-note{font-size:12px;line-height:1.7;color:#8fa39b;margin:0}

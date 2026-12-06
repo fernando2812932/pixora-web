@@ -30,6 +30,8 @@
     .doc-sec h2{font-size:28px;margin:0 0 6px}
     .doc-sec h2 small{display:block;font:600 11px var(--display);letter-spacing:.16em;color:var(--mint);margin-bottom:8px}
     .doc-sec h3{font:600 17px var(--display);letter-spacing:-.03em;margin:26px 0 8px;color:#e8f2ed}
+    .doc-sec h4{font:600 14px var(--display);letter-spacing:-.01em;margin:20px 0 4px;color:var(--mint2)}
+    .doc-table.wrap td:first-child{white-space:normal;min-width:170px}
     .doc-sec p,.doc-sec li{font-size:14.5px;line-height:1.85;color:#b9cbc4}
     .doc-sec ul,.doc-sec ol{padding-left:22px;margin:10px 0}
     .doc-sec li{margin:5px 0}
@@ -94,7 +96,7 @@
         <div class="eyebrow">DOCUMENTACIÓN</div>
         <h1>Guía de <span>PIXORA Studio</span></h1>
         <p>Todo lo que necesitas para instalar, usar, exportar y activar PIXORA Studio: un editor de pixel art y animación de sprites para Windows.</p>
-        <div class="doc-meta"><span>Versión 1.2</span><span>Windows 10 / 11</span><span>Pago único</span></div>
+        <div class="doc-meta"><span>Versión 1.4</span><span>Windows 10 / 11</span><span>Pago único</span></div>
       </header>
 
       <section class="doc-sec" id="introduccion">
@@ -160,7 +162,50 @@
           <li><b>Simetría:</b> dibuja en espejo para personajes y objetos simétricos.</li>
           <li><b>Zoom y cuadrícula:</b> acercan el lienzo y ayudan a alinear.</li>
         </ul>
-        <p>Si te equivocas, usa <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Además hay un <b>historial de deshacer</b> que lista los pasos y te deja volver a cualquiera de ellos.</p>
+        <p>Si te equivocas, usa <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Además hay un <b>historial de deshacer</b> (<kbd>Ctrl</kbd>+<kbd>H</kbd>) que lista los pasos y te deja volver a cualquiera de ellos.</p>
+
+        <h3 id="pincel-avanzado">Pincel avanzado</h3>
+        <p>Debajo de las herramientas, en el panel izquierdo, está el bloque <b>PINCEL AVANZADO</b>. Sus opciones afectan al pincel y, según el caso, también al borrador, las líneas, las figuras y el relleno.</p>
+
+        <h4>Forma del pincel</h4>
+        <p>Define con qué figura se estampa el pincel cuando su tamaño es mayor que 1: cuadrado, redondo, rombo, línea horizontal, línea vertical y las dos diagonales. Con tamaño 1 no se nota, porque un píxel es un píxel.</p>
+        <div class="doc-note"><strong>Pruébalo</strong>Pon el tamaño en 8 y haz un trazo con «Cuadrado» y otro con «Redondo». Después elige «Línea horizontal» y dibuja hacia abajo: sale una banda ancha, como un marcador plano.</div>
+
+        <h4>Pincel desde selección</h4>
+        <p>Convierte tu propio dibujo en un pincel. Cada clic o trazo estampa esa figura: sirve para hojas, estrellas, pasto o texturas.</p>
+        <ol>
+          <li>Dibuja la figura (máximo 64 × 64 píxeles).</li>
+          <li>Enciérrala con la herramienta de selección.</li>
+          <li>Pulsa <b>Pincel desde selección</b>. El programa cambia solo al pincel con la forma «Personalizado».</li>
+          <li>Para volver al pincel normal, elige otra forma en la lista.</li>
+        </ol>
+
+        <h4>Trama (dithering)</h4>
+        <p>Pinta solo algunos píxeles siguiendo un patrón. Es la técnica clásica para hacer degradados y sombras con pocos colores. Hay tablero 50 %, puntos 25 % y 75 %, líneas horizontales y verticales, entre otras. «Sólido» desactiva la trama.</p>
+        <div class="doc-note"><strong>Importante</strong>La trama se queda activa hasta que la cambies. Si de pronto el pincel deja huecos, revisa que esté en «Sólido».</div>
+
+        <h4>Bloquear paleta</h4>
+        <p>Obliga a usar solo los colores de tu paleta: si eliges un color que no está, el programa lo reemplaza por el más parecido de la paleta. Así tu sprite no termina con 200 tonos «casi iguales». También está en el menú <b>Color → Bloquear paleta</b>.</p>
+
+        <h4>Sombrear</h4>
+        <p>La herramienta <b>Sombrear</b> (◑) no agrega color nuevo: aclara u oscurece los píxeles que ya dibujaste. No toca los píxeles vacíos.</p>
+        <ul>
+          <li><b>Aclarar / Oscurecer:</b> el sentido del cambio.</li>
+          <li><b>Intensidad (1–50 %):</b> cuánto cambia cada pasada. Si pasas varias veces por el mismo sitio, el efecto se acumula.</li>
+          <li><b>Cambio de tono:</b> las luces se vuelven más cálidas y las sombras más frías, como en el pixel art clásico, en lugar de solo mezclar blanco o negro.</li>
+        </ul>
+        <p>En la página principal tienes una demostración animada en la sección <a href="index.html#sombreado">Sombrear</a>.</p>
+
+        <h4>Presión de tableta</h4>
+        <p>Si usas una tableta gráfica, activa <b>Presión de tableta</b> y el grosor del trazo dependerá de cuánto aprietes el lápiz. Con mouse no cambia nada.</p>
+
+        <h3 id="simetria-guias">Simetría, guías y cuadrícula</h3>
+        <ul>
+          <li><b>Eje de simetría movible:</b> en <b>Vista → Eje de simetría…</b> puedes mover el eje para dibujar en espejo fuera del centro. <b>Restablecer eje de simetría</b> lo devuelve al centro.</li>
+          <li><b>Guías:</b> <b>Vista → Añadir guía horizontal / vertical…</b> coloca líneas de ayuda en la posición que indiques. <b>Quitar guías</b> las borra.</li>
+          <li><b>Tamaño de la cuadrícula:</b> resalta una línea cada N píxeles (1 es la cuadrícula normal).</li>
+        </ul>
+        <p>Las guías, la cuadrícula y el eje se guardan dentro del proyecto.</p>
       </section>
 
       <section class="doc-sec" id="colores">
@@ -168,6 +213,19 @@
         <p>Puedes crear una paleta propia eligiendo los colores con el selector, o importar paletas de otras páginas desde <b>Mis paletas</b>.</p>
         <h3>Formatos de importación</h3>
         <p><code>.gpl</code> <code>.hex</code> <code>.pal</code> <code>.json</code> <code>.ase</code> o una imagen: el programa toma los colores de la imagen y arma la paleta.</p>
+
+        <h3 id="menu-color">Menú Color</h3>
+        <p>Herramientas pensadas para el pixel art. Las que trabajan sobre el dibujo preguntan el <b>alcance</b>: la celda actual, el fotograma actual (todas las capas) o toda la animación.</p>
+        <table class="doc-table wrap">
+          <tr><th>COMANDO</th><th>QUÉ HACE</th></tr>
+          <tr><td>Reemplazar color…</td><td>Cambia un color por otro. Con tolerancia 0 solo el color exacto; más alta, también los parecidos.</td></tr>
+          <tr><td>Ajustar a la paleta…</td><td>Pasa cada píxel al color más cercano de la paleta activa.</td></tr>
+          <tr><td>Crear rampa de color…</td><td>Genera una serie de tonos de oscuro a claro a partir de un color base, con cambio de tono y de saturación. Puedes añadirla a la paleta actual o guardarla como paleta nueva.</td></tr>
+          <tr><td>Bloquear paleta</td><td>Activa o desactiva el bloqueo de paleta del panel izquierdo.</td></tr>
+          <tr><td>Contorno automático…</td><td>Dibuja el borde del sprite, por fuera o por dentro, con o sin esquinas.</td></tr>
+          <tr><td>Rotación para pixel art (RotSprite)…</td><td>Gira un dibujo en cualquier ángulo sin deformarlo como lo haría una rotación normal.</td></tr>
+          <tr><td>Pincel desde la selección</td><td>Igual que el botón del panel «Pincel avanzado».</td></tr>
+        </table>
       </section>
 
       <section class="doc-sec" id="capas">
@@ -243,6 +301,18 @@
         <p>Los proyectos se guardan en archivos <code>.pfs</code> en tu computador. Se guardan igual en la prueba gratuita y en la versión completa.</p>
         <div class="doc-note"><strong>No pierdes tu trabajo</strong>Si termina la prueba, tus proyectos siguen en tu equipo. Al activar la versión completa los abres y los exportas.</div>
         <p>Haz copias de seguridad de tus archivos <code>.pfs</code> en otra carpeta o en la nube, como con cualquier otro trabajo importante.</p>
+
+        <h3>Autoguardado y recuperación</h3>
+        <p>Mientras trabajas, el programa guarda una copia de seguridad automática. Si se cierra de forma inesperada (corte de luz, error del equipo), la próxima vez que lo abras te pregunta si quieres <b>recuperar el trabajo</b>. Después de recuperarlo, guarda el proyecto para conservarlo.</p>
+        <h3>Cambios sin guardar</h3>
+        <p>Antes de crear un proyecto nuevo, abrir otro o cerrar el programa, PIXORA te avisa si hay cambios sin guardar y te deja guardar, descartar o cancelar.</p>
+        <h3>Archivos recientes</h3>
+        <p><b>Archivo → Abrir reciente</b> lista tus últimos proyectos para abrirlos con un clic.</p>
+        <h3>Archivos dañados</h3>
+        <p>Si un proyecto está dañado, el programa te lo dice y <b>conserva intacto lo que tenías abierto</b>.</p>
+        <h3>Importar y exportar Aseprite</h3>
+        <p>En <b>Archivo → Importar → Archivo Aseprite…</b> y <b>Archivo → Exportar → Exportar archivo Aseprite…</b> puedes intercambiar trabajo con Aseprite (<code>.aseprite</code> o <code>.ase</code>). Se conservan las capas, los fotogramas con su duración, las etiquetas de animación, la paleta, la opacidad, los modos de mezcla y las celdas enlazadas.</p>
+        <div class="doc-note"><strong>Importante</strong>Un archivo importado se abre como proyecto nuevo sin guardar: al guardarlo se crea un <code>.pfs</code>. El archivo original de Aseprite no se modifica.</div>
       </section>
 
       <section class="doc-sec" id="atajos">
@@ -250,6 +320,11 @@
         <table class="doc-table">
           <tr><th>ATAJO</th><th>ACCIÓN</th></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Deshacer</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Historial de cambios</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Nuevo / Abrir / Guardar proyecto</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Pincel perfecto (activar o desactivar)</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>T</kbd></td><td>Mostrar u ocultar la línea de tiempo</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td>Intermedios (Tween)</td></tr>
           <tr><td><kbd>F6</kbd></td><td>Duplicar fotograma</td></tr>
           <tr><td><kbd>Alt</kbd>+<kbd>F6</kbd></td><td>Duplicar fotograma con celdas enlazadas</td></tr>
           <tr><td><kbd>Alt</kbd>+<kbd>K</kbd></td><td>Enlazar celdas</td></tr>
@@ -298,6 +373,10 @@
         <p>Cópiala completa, sin espacios al inicio ni al final, y pégala en <b>Ayuda → License / Activate…</b>. Si sigue fallando, escríbenos.</p>
         <h3>Se acabó la prueba y quiero ver mis proyectos</h3>
         <p>Tus archivos <code>.pfs</code> siguen en tu computador. Activa la versión completa para abrirlos y exportarlos.</p>
+        <h3>El pincel deja huecos o pinta a medias</h3>
+        <p>Casi siempre es la <b>trama</b> (dithering) activa. En el panel «Pincel avanzado» ponla en «Sólido». Si el color sale distinto al que elegiste, revisa que <b>Bloquear paleta</b> esté desactivado.</p>
+        <h3>El programa se cerró y perdí cambios</h3>
+        <p>Abre PIXORA de nuevo: si hay una copia automática te ofrecerá recuperarla. Elige <b>Recuperar</b> y guarda el proyecto.</p>
         <h3>No puedo exportar</h3>
         <p>La exportación requiere la versión completa. Comprueba en <b>Ayuda → License / Activate…</b> que la licencia esté activada.</p>
       </section>

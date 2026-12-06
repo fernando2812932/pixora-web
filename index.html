@@ -199,6 +199,46 @@
       </div>
     </section>
 
+    <!-- DEMO DE SOMBREADO -->
+    <section class="section-wrap trace-section section-pad" id="sombreado">
+      <div class="section-heading">
+        <div><div class="eyebrow">HERRAMIENTA SOMBREAR</div><h2>Da volumen<br><span>sin cambiar de color.</span></h2></div>
+        <p>La herramienta Sombrear aclara u oscurece solo los píxeles que ya dibujaste, y con «Cambio de tono» las luces se calientan y las sombras se enfrían. Elige el modo, ajusta la intensidad y pulsa «Sombrear».</p>
+      </div>
+
+      <div class="trace-demo" id="shadeDemo">
+        <div class="trace-card">
+          <div class="trace-label"><span>01</span> Color plano</div>
+          <div class="trace-board"><canvas id="shadeBase" width="16" height="16" aria-label="Esfera de un solo color, sin volumen"></canvas></div>
+          <p class="trace-help">Una esfera pintada con un solo color. Se ve como un círculo, no como un objeto con luz.</p>
+        </div>
+        <div class="trace-arrow" aria-hidden="true">→</div>
+        <div class="trace-card">
+          <div class="trace-label"><span>02</span> Con Sombrear en PIXORA</div>
+          <div class="trace-board">
+            <canvas id="shadeLayer" width="16" height="16" aria-label="La misma esfera con luz arriba a la izquierda y sombra abajo a la derecha"></canvas>
+            <span class="shade-cursor" id="shadeCursor" aria-hidden="true"></span>
+          </div>
+          <div class="trace-controls">
+            <div class="shade-seg" role="radiogroup" aria-label="Modo de sombreado">
+              <button type="button" role="radio" aria-checked="true" class="on" data-mode="light">☀ Aclarar</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="dark">☾ Oscurecer</button>
+            </div>
+            <label class="trace-slider">
+              <span>Intensidad de cada pasada <output id="shadeOut">30%</output></span>
+              <input type="range" id="shadeStrength" min="10" max="50" value="30" aria-label="Intensidad del sombreado">
+            </label>
+            <label class="shade-check"><input type="checkbox" id="shadeHue" checked> Cambio de tono <small>(luces cálidas, sombras frías)</small></label>
+            <div class="trace-buttons">
+              <button type="button" class="button button-primary small" id="shadeRun">▶ Sombrear</button>
+              <button type="button" class="button button-ghost small" id="shadeReset">Reiniciar</button>
+            </div>
+            <p class="shade-note" id="shadeNote" aria-live="polite">Pasa varias veces por el mismo sitio y el efecto se acumula, igual que en el programa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CARACTERÍSTICAS -->
     <section class="section-wrap ecosystem section-pad" id="ecosistema">
       <div class="section-heading">
@@ -209,7 +249,7 @@
         <article class="feature-card feature-large">
           <div class="feature-icon">▦</div><span class="card-index">01 / CREATE</span>
           <h3>Dibuja píxel a píxel</h3>
-          <p>Trabaja sobre un lienzo con herramientas de dibujo, formas, degradado, selección, lazo y varita, además de simetría y vista mosaico para construir cada detalle.</p>
+          <p>Trabaja sobre un lienzo con herramientas de dibujo, formas, degradado, selección, lazo y varita, además de trama (dithering), sombreado, paleta bloqueada, simetría y vista mosaico para construir cada detalle.</p>
           <div class="mini-palette"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </article>
         <article class="feature-card">
