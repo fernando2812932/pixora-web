@@ -61,7 +61,7 @@
         <button class="shot-open" type="button" data-lightbox aria-label="Ampliar la captura de PIXORA Studio">
           <picture>
             <source srcset="assets/pixora-app.webp" type="image/webp">
-            <img src="assets/pixora-app.png" width="1916" height="1012" fetchpriority="high"
+            <img src="assets/pixora-app.png" width="1592" height="805" fetchpriority="high"
                  alt="Captura real de PIXORA Studio: paletas a la izquierda, lienzo en el centro, herramientas y capas a la derecha y línea de tiempo abajo">
           </picture>
         </button>
@@ -107,16 +107,16 @@
         </div>
         <div class="showcase-layout" id="showcase">
           <div class="showcase-tabs" role="tablist" aria-label="Zonas de PIXORA Studio">
-            <button class="showcase-tab active" role="tab" aria-selected="true" data-view="0,0,1916,1012" data-spots="" data-labels=""
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-view="0,0,1592,805" data-spots="" data-labels=""
               data-caption="Paletas a la izquierda, lienzo en el centro, herramientas y capas a la derecha y línea de tiempo abajo: todo en una sola ventana."><span>01</span><b>Espacio de trabajo</b><small>Vista general</small></button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,100,780,730" data-spots="2,108,186,700" data-labels="Paleta, color activo y Mis paletas"
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,90,600,490" data-spots="2,100,240,482" data-labels="Paleta, color activo y Mis paletas"
               data-caption="Elige colores de la paleta, crea paletas propias con el selector de colores o importa las que descargues: .gpl, .hex, .pal, .json, .ase o una imagen."><span>02</span><b>Dibujo y color</b><small>Paletas y pincel</small></button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-view="1170,100,746,560" data-spots="1718,112,196,404" data-labels="Herramientas y opciones de dibujo"
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="1050,95,542,470" data-spots="1356,108,232,440" data-labels="Herramientas y opciones de dibujo"
               data-caption="Pincel, borrador, selección, lazo, varita, figuras, degradado, bote de pintura y cuentagotas, con simetría horizontal y vertical y vista mosaico."><span>03</span><b>Herramientas</b><small>Dibujo, formas y selección</small></button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-view="1170,440,746,572" data-spots="1718,524,196,64;1718,602,196,212" data-labels="Capas|Imagen de referencia"
-              data-caption="Organiza el dibujo por capas y carga una imagen de referencia: muéstrala sobre el lienzo y baja su opacidad para calcarla."><span>04</span><b>Capas y referencia</b><small>Guía con opacidad</small></button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,40,1916,972" data-spots="0,822,1916,190;395,60,640,40" data-labels="Línea de tiempo|FPS, piel de cebolla y modo"
-              data-caption="Organiza los fotogramas, ajusta su duración, reproduce la secuencia y usa la piel de cebolla para seguir el movimiento."><span>05</span><b>Animación</b><small>Fotogramas y tiempos</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,560,700,245" data-spots="0,662,310,105" data-labels="Capas y sus fotogramas"
+              data-caption="Cada capa tiene su fila con sus fotogramas: muéstrala u oculta, bloquéala y agrúpala. También puedes cargar una imagen de referencia y bajar su opacidad para calcarla."><span>04</span><b>Capas y referencia</b><small>Guía con opacidad</small></button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-view="0,30,1592,775" data-spots="0,585,1592,220;425,40,1060,42" data-labels="Línea de tiempo|FPS, piel de cebolla, pincel perfecto y modo"
+              data-caption="Organiza los fotogramas, ajusta su duración, reproduce la secuencia y usa la piel de cebolla y el pincel perfecto para dibujar con más limpieza."><span>05</span><b>Animación</b><small>Fotogramas y tiempos</small></button>
           </div>
 
           <div class="shot-window">
@@ -128,9 +128,9 @@
               <div class="shot-stage" id="shotStage">
                 <picture>
                   <source srcset="assets/pixora-app.webp" type="image/webp">
-                  <img src="assets/pixora-app.png" width="1916" height="1012" loading="lazy" decoding="async" alt="Interfaz real de PIXORA Studio">
+                  <img src="assets/pixora-app.png" width="1592" height="805" loading="lazy" decoding="async" alt="Interfaz real de PIXORA Studio">
                 </picture>
-                <svg class="spot-layer" id="spotLayer" viewBox="0 0 1916 1012" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <svg class="spot-layer" id="spotLayer" viewBox="0 0 1592 805" preserveAspectRatio="none" aria-hidden="true"></svg>
               </div>
               <div class="shot-labels" id="shotLabels" aria-hidden="true"></div>
             </div>
@@ -140,7 +140,32 @@
       </div>
     </section>
 
-    <!-- DEMO DE CALCO -->
+        <!-- VISTA PREVIA DE LA ANIMACIÓN -->
+    <section class="preview-section section-pad" id="vista-previa">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">VISTA PREVIA DE LA ANIMACIÓN</div><h2>Mira tu animación<br><span>antes de exportarla.</span></h2></div>
+          <p>Una ventana aparte para reproducir tu secuencia con calma: ajusta la velocidad, acércate, cambia el fondo y revisa fotograma a fotograma sin tocar el lienzo.</p>
+        </div>
+        <div class="shot-window">
+          <div class="shot-bar"><span><i class="shot-dot"></i> Captura real · Vista previa</span></div>
+          <picture>
+            <source srcset="assets/pixora-preview.webp" type="image/webp">
+            <img class="preview-shot" src="assets/pixora-preview.png" width="1353" height="688" loading="lazy" decoding="async" alt="Ventana de vista previa de la animación de PIXORA Studio">
+          </picture>
+        </div>
+        <div class="pv-grid">
+          <div class="pv-card"><b>Reproducción</b><span>Anterior, reproducir, siguiente y saltos al inicio o al final, con modo Loop y reproducción de todo el sprite o de una etiqueta.</span></div>
+          <div class="pv-card"><b>Velocidad y suavizado</b><span>Cambia la velocidad sin tocar tus tiempos y activa el suavizado para ver el movimiento más fluido.</span></div>
+          <div class="pv-card"><b>Zoom y fondo</b><span>Acerca, aleja o ajusta al tamaño de la ventana y cambia el fondo: transparencia, rejilla y referencias.</span></div>
+          <div class="pv-card"><b>Guardar y copiar</b><span>Guarda el fotograma actual como PNG o cópialo al portapapeles con un clic.</span></div>
+          <div class="pv-card"><b>Siempre visible</b><span>Deja la vista previa encima de las demás ventanas mientras dibujas, o ábrela en pantalla completa.</span></div>
+          <div class="pv-card"><b>Atajos de teclado</b><span>Espacio para reproducir, flechas para avanzar, F para ajustar, G para la rejilla, F11 para pantalla completa y Esc para cerrar.</span></div>
+        </div>
+      </div>
+    </section>
+
+<!-- DEMO DE CALCO -->
     <section class="section-wrap trace-section section-pad" id="calco">
       <div class="section-heading">
         <div><div class="eyebrow">IMAGEN DE REFERENCIA</div><h2>Calca tus dibujos<br><span>a mano.</span></h2></div>
@@ -391,7 +416,7 @@
 
   <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada de PIXORA Studio">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
-    <img src="assets/pixora-app.png" alt="Captura ampliada de la interfaz de PIXORA Studio" width="1916" height="1012">
+    <img src="assets/pixora-app.png" alt="Captura ampliada de la interfaz de PIXORA Studio" width="1592" height="805">
   </dialog>
 
   <script src="script.js"></script>

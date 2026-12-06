@@ -41,7 +41,7 @@
   }
 
   /* ---------- Interfaz real: cámara + zonas resaltadas ---------- */
-  const IMG_W = 1916, IMG_H = 1012;
+  const IMG_W = 1592, IMG_H = 805;
   const view = $('#shotView'), stage = $('#shotStage'), layer = $('#spotLayer'), labelsBox = $('#shotLabels'), caption = $('#shotCaption');
   const tabs = $$('.showcase-tab');
   const nums = s => s ? s.split(';').map(r => r.split(',').map(Number)) : [];
