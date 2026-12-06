@@ -366,3 +366,18 @@ kbd{display:inline-grid;place-items:center;min-width:27px;height:27px;padding:0 
 .trial-note strong{display:block;color:#75e0c4;font-size:14px;margin-bottom:6px}
 .trial-note ul{margin:0;padding-left:18px}.trial-note b{color:#fff}
 .download-caption a{color:#75e0c4}
+
+/* ---------- Cabecera: botón Comprar ---------- */
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-buy{background:var(--mint);color:#092019;border-color:var(--mint)}
+.header-buy:hover{background:var(--mint2)}
+.button-buy{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0 0;padding:15px 22px;border-radius:10px;border:1px solid var(--line-strong);color:var(--mint);font:600 14px var(--display);transition:.2s}
+.button-buy:hover{background:var(--mint);color:#092019}
+
+/* ---------- DOC ---------- */
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.docs-title{font:600 20px var(--display);letter-spacing:-.04em;margin:0 0 14px;color:var(--mint)}
+.docs-col .faq-list details p{max-width:none}
+.docs-col kbd{font:600 11px var(--display);background:#1d2b27;border:1px solid var(--line-strong);border-radius:5px;padding:1px 6px;color:var(--mint2)}
+.docs-col a{color:var(--mint)}
+@media(max-width:900px){.docs-grid{grid-template-columns:1fr;gap:34px}}
