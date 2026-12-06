@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1312">
+  <meta name="description" content="Documentación oficial de PIXORA Studio: instalación, herramientas, capas, línea de tiempo, calco, exportación, licencia y soporte.">
+  <title>Documentación — PIXORA Studio</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .doc-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(13,19,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .doc-top .links{display:flex;gap:10px;align-items:center}
+    .doc-layout{max-width:1160px;margin:0 auto;padding:46px 28px 90px;display:grid;grid-template-columns:240px 1fr;gap:54px;align-items:start}
+    .doc-toc{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px}
+    .doc-toc h4{font:600 11px var(--display);letter-spacing:.16em;color:var(--muted);margin:0 0 12px}
+    .doc-toc a{display:block;padding:7px 12px;border-left:2px solid var(--line);color:#a9bbb5;font-size:13px;transition:.2s}
+    .doc-toc a:hover{color:var(--mint)}
+    .doc-toc a.active{color:var(--mint);border-left-color:var(--mint);background:rgba(117,224,196,.06)}
+    .doc-body{min-width:0;max-width:780px}
+    .doc-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.02;margin:10px 0 14px}
+    .doc-hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:620px}
+    .doc-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+    .doc-meta span{border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mint)}
+    .doc-sec{padding-top:46px;border-top:1px solid var(--line);margin-top:46px}
+    .doc-sec:first-of-type{margin-top:34px}
+    .doc-sec h2{font-size:28px;margin:0 0 6px}
+    .doc-sec h2 small{display:block;font:600 11px var(--display);letter-spacing:.16em;color:var(--mint);margin-bottom:8px}
+    .doc-sec h3{font:600 17px var(--display);letter-spacing:-.03em;margin:26px 0 8px;color:#e8f2ed}
+    .doc-sec p,.doc-sec li{font-size:14.5px;line-height:1.85;color:#b9cbc4}
+    .doc-sec ul,.doc-sec ol{padding-left:22px;margin:10px 0}
+    .doc-sec li{margin:5px 0}
+    .doc-sec b{color:#fff}
+    .doc-sec a{color:var(--mint)}
+    .doc-sec code,.doc-sec kbd{font:600 12px var(--display);background:#1a2924;border:1px solid var(--line-strong);border-radius:5px;padding:1px 7px;color:var(--mint2)}
+    .doc-note{border:1px solid rgba(117,224,196,.35);background:rgba(117,224,196,.07);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:13.5px;line-height:1.75;color:#cfe3da}
+    .doc-note.warn{border-color:rgba(232,198,140,.45);background:rgba(232,198,140,.07)}
+    .doc-note strong{display:block;color:var(--mint);margin-bottom:4px}
+    .doc-note.warn strong{color:var(--gold)}
+    .doc-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+    .doc-table th,.doc-table td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:#b9cbc4}
+    .doc-table th{font:600 11px var(--display);letter-spacing:.12em;color:var(--mint)}
+    .doc-table td:first-child{color:#fff;white-space:nowrap}
+    .doc-foot{margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    @media(max-width:900px){.doc-layout{grid-template-columns:1fr;gap:24px}.doc-toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:16px}.doc-table td:first-child{white-space:normal}}
+  </style>
+</head>
+<body>
+  <div class="doc-top">
+    <a class="brand" href="index.html" aria-label="PIXORA Studio, inicio">
+      <img src="logo.svg" alt="" class="brand-mark">
+      <span class="brand-copy"><strong>PIXORA</strong><small>STUDIO · DOC</small></span>
+    </a>
+    <div class="links">
+      <a class="header-cta" href="index.html#descarga">Descargar <span>↗</span></a>
+      <a class="header-cta header-buy" href="index.html#planes">Comprar</a>
+    </div>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-toc" id="toc">
+      <h4>CONTENIDO</h4>
+      <a href="#introduccion">1. Introducción</a>
+      <a href="#instalacion">2. Instalación</a>
+      <a href="#primeros-pasos">3. Primeros pasos</a>
+      <a href="#interfaz">4. La interfaz</a>
+      <a href="#dibujo">5. Herramientas de dibujo</a>
+      <a href="#colores">6. Colores y paletas</a>
+      <a href="#capas">7. Capas y grupos</a>
+      <a href="#animacion">8. Línea de tiempo y animación</a>
+      <a href="#calco">9. Imagen de referencia y calco</a>
+      <a href="#slices">10. Slices, 9-slice y pivotes</a>
+      <a href="#exportar">11. Exportar</a>
+      <a href="#proyectos">12. Proyectos y archivos</a>
+      <a href="#atajos">13. Atajos de teclado</a>
+      <a href="#licencia">14. Prueba, compra y licencia</a>
+      <a href="#actualizaciones">15. Actualizaciones</a>
+      <a href="#problemas">16. Solución de problemas</a>
+      <a href="#soporte">17. Reembolso y soporte</a>
+    </aside>
+
+    <main class="doc-body">
+      <header class="doc-hero">
+        <div class="eyebrow">DOCUMENTACIÓN</div>
+        <h1>Guía de <span>PIXORA Studio</span></h1>
+        <p>Todo lo que necesitas para instalar, usar, exportar y activar PIXORA Studio: un editor de pixel art y animación de sprites para Windows.</p>
+        <div class="doc-meta"><span>Versión 1.2</span><span>Windows 10 / 11</span><span>Pago único</span></div>
+      </header>
+
+      <section class="doc-sec" id="introduccion">
+        <h2><small>01</small>Introducción</h2>
+        <p>PIXORA Studio es un programa de escritorio para crear y animar recursos gráficos 2D: sprites, personajes, tiles, iconos y animaciones. Está pensado para quien hace videojuegos o arte en píxeles y necesita una herramienta clara, con línea de tiempo, capas y exportación lista para su motor.</p>
+        <h3>Qué es y qué no es</h3>
+        <ul>
+          <li><b>Sí es:</b> un editor de pixel art y animación, con calco de dibujos, paletas, capas y exportadores.</li>
+          <li><b>No es:</b> un motor de videojuegos. Creas los recursos aquí y luego los importas en el motor que uses (Unity, Godot, etc.).</li>
+        </ul>
+        <h3>Esta documentación</h3>
+        <p>Está organizada de lo básico a lo avanzado. Si es tu primera vez, lee las secciones 2 a 4; si buscas algo concreto, usa el índice de la izquierda.</p>
+      </section>
+
+      <section class="doc-sec" id="instalacion">
+        <h2><small>02</small>Instalación</h2>
+        <h3>Requisitos</h3>
+        <ul><li>Windows 10 u 11.</li><li>Un ratón o tableta gráfica. Funciona también con trackpad.</li><li>Conexión a internet solo para descargar, comprar y comprobar actualizaciones.</li></ul>
+        <h3>Pasos</h3>
+        <ol>
+          <li>Entra en la <a href="index.html#descarga">sección de descarga</a> y pulsa <b>Descargar prueba gratis</b>. Se baja un único archivo <code>PixoraStudio.exe</code>.</li>
+          <li>Ábrelo y sigue el asistente de instalación.</li>
+          <li>Abre PIXORA Studio desde el menú Inicio o el acceso directo.</li>
+        </ol>
+        <div class="doc-note warn"><strong>Aviso de Windows</strong>Al ser un programa nuevo, Windows puede mostrar «Windows protegió su PC». Pulsa <b>Más información → Ejecutar de todas formas</b>. El instalador solo copia el programa en tu equipo.</div>
+      </section>
+
+      <section class="doc-sec" id="primeros-pasos">
+        <h2><small>03</small>Primeros pasos</h2>
+        <p>La primera vez que abres el programa aparece un <b>tutorial guiado</b> que señala cada botón de la interfaz. Puedes saltarlo y repetirlo cuando quieras desde el menú <b>Ayuda</b>.</p>
+        <h3>Tu primer sprite en cinco pasos</h3>
+        <ol>
+          <li>Crea un proyecto nuevo y elige el tamaño del lienzo (por ejemplo 32×32).</li>
+          <li>Elige un color de la paleta y dibuja con el lápiz.</li>
+          <li>Añade un fotograma nuevo en la línea de tiempo y dibuja el siguiente movimiento.</li>
+          <li>Pulsa reproducir para ver la animación.</li>
+          <li>Guarda el proyecto y, con la versión completa, expórtalo como GIF o spritesheet.</li>
+        </ol>
+      </section>
+
+      <section class="doc-sec" id="interfaz">
+        <h2><small>04</small>La interfaz</h2>
+        <table class="doc-table">
+          <tr><th>ZONA</th><th>PARA QUÉ SIRVE</th></tr>
+          <tr><td>Lienzo</td><td>Donde dibujas. Admite zoom y cuadrícula.</td></tr>
+          <tr><td>Barra de herramientas</td><td>Lápiz, borrador, relleno, formas, selección y más.</td></tr>
+          <tr><td>Paleta de colores</td><td>Colores del proyecto, paletas guardadas e importadas.</td></tr>
+          <tr><td>Panel de capas</td><td>Capas y grupos, visibilidad, opacidad y modos de mezcla.</td></tr>
+          <tr><td>Línea de tiempo</td><td>Fotogramas, celdas, etiquetas de animación y reproducción.</td></tr>
+          <tr><td>Vista previa en vivo</td><td>Panel flotante que muestra la animación mientras dibujas.</td></tr>
+          <tr><td>Menú Ayuda</td><td>Tutorial, licencia y activación.</td></tr>
+        </table>
+      </section>
+
+      <section class="doc-sec" id="dibujo">
+        <h2><small>05</small>Herramientas de dibujo</h2>
+        <p>Las herramientas trabajan siempre a píxel exacto, sin suavizado.</p>
+        <ul>
+          <li><b>Lápiz y borrador:</b> dibujan y borran píxel a píxel.</li>
+          <li><b>Relleno:</b> rellena una zona del mismo color.</li>
+          <li><b>Formas:</b> líneas, rectángulos y elipses.</li>
+          <li><b>Selección y mover:</b> selecciona una región para moverla, copiarla o pegarla.</li>
+          <li><b>Simetría:</b> dibuja en espejo para personajes y objetos simétricos.</li>
+          <li><b>Zoom y cuadrícula:</b> acercan el lienzo y ayudan a alinear.</li>
+        </ul>
+        <p>Si te equivocas, usa <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Además hay un <b>historial de deshacer</b> que lista los pasos y te deja volver a cualquiera de ellos.</p>
+      </section>
+
+      <section class="doc-sec" id="colores">
+        <h2><small>06</small>Colores y paletas</h2>
+        <p>Puedes crear una paleta propia eligiendo los colores con el selector, o importar paletas de otras páginas desde <b>Mis paletas</b>.</p>
+        <h3>Formatos de importación</h3>
+        <p><code>.gpl</code> <code>.hex</code> <code>.pal</code> <code>.json</code> <code>.ase</code> o una imagen: el programa toma los colores de la imagen y arma la paleta.</p>
+      </section>
+
+      <section class="doc-sec" id="capas">
+        <h2><small>07</small>Capas y grupos</h2>
+        <ul>
+          <li><b>Capas:</b> crea, duplica, ordena, oculta y bloquea capas.</li>
+          <li><b>Grupos:</b> agrupa capas para moverlas, ocultarlas o mezclarlas juntas.</li>
+          <li><b>Modos de mezcla:</b> hay 18 modos disponibles para combinar capas.</li>
+          <li><b>Opacidad:</b> por capa y también por celda.</li>
+          <li><b>Solo:</b> aísla una capa para verla sola.</li>
+          <li><b>Capa de referencia:</b> se ve en pantalla pero no se exporta.</li>
+          <li><b>Unir hacia abajo y aplanar:</b> combinan capas en una sola.</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec" id="animacion">
+        <h2><small>08</small>Línea de tiempo y animación</h2>
+        <p>Cada fotograma tiene una <b>celda</b> por capa. La línea de tiempo te permite componer la animación y controlar cómo se reproduce.</p>
+        <h3>Fotogramas</h3>
+        <p>Añade, duplica, borra y reordena fotogramas. <kbd>F6</kbd> duplica el fotograma actual y <kbd>Alt</kbd>+<kbd>F6</kbd> lo duplica con las celdas enlazadas.</p>
+        <h3>Etiquetas de animación</h3>
+        <p>Una etiqueta marca un rango de fotogramas con nombre y color, por ejemplo «caminar» o «saltar». Cada una tiene:</p>
+        <ul>
+          <li><b>Dirección:</b> adelante, atrás, ping-pong y ping-pong inverso.</li>
+          <li><b>Repeticiones:</b> cuántas veces se reproduce.</li>
+          <li><b>Sub-etiquetas:</b> etiquetas dentro de otras.</li>
+        </ul>
+        <h3>Reproducción</h3>
+        <p>Puedes reproducir todo, solo una etiqueta o una <b>sección de bucle</b> (<kbd>Alt</kbd>+<kbd>L</kbd>).</p>
+        <h3>Celdas enlazadas</h3>
+        <p>Enlazar celdas (<kbd>Alt</kbd>+<kbd>K</kbd>) hace que varias celdas compartan el mismo dibujo: si editas una, cambian todas. Es útil para partes que se repiten.</p>
+        <h3>Piel de cebolla</h3>
+        <p>Muestra fotogramas anteriores y siguientes en transparencia para animar con fluidez. Se activa con <kbd>Alt</kbd>+<kbd>O</kbd> y se puede configurar.</p>
+        <h3>Vista previa en vivo</h3>
+        <p><kbd>F4</kbd> abre un panel que reproduce la animación mientras dibujas.</p>
+      </section>
+
+      <section class="doc-sec" id="calco">
+        <h2><small>09</small>Imagen de referencia y calco</h2>
+        <p>Carga una foto o el escaneo de un dibujo, muéstralo sobre el lienzo y baja su opacidad para usarlo como guía mientras dibujas. También puedes convertir la imagen a píxeles con el calco.</p>
+        <div class="doc-note"><strong>Importante</strong>La imagen de referencia es solo una guía: no se incluye en las exportaciones.</div>
+      </section>
+
+      <section class="doc-sec" id="slices">
+        <h2><small>10</small>Slices, 9-slice y pivotes</h2>
+        <p>Los <b>slices</b> son regiones con nombre dentro del lienzo, útiles para iconos, botones o partes de un personaje.</p>
+        <ul>
+          <li><b>9-slice:</b> define bordes para que un elemento se estire sin deformar las esquinas.</li>
+          <li><b>Pivote:</b> marca el punto de anclaje del sprite.</li>
+          <li><b>Por fotograma:</b> un slice puede cambiar de un fotograma a otro.</li>
+        </ul>
+        <p>Los slices se incluyen en la exportación JSON.</p>
+      </section>
+
+      <section class="doc-sec" id="exportar">
+        <h2><small>11</small>Exportar</h2>
+        <p>La exportación está disponible en la <b>versión completa</b>.</p>
+        <table class="doc-table">
+          <tr><th>FORMATO</th><th>DESCRIPCIÓN</th></tr>
+          <tr><td>PNG</td><td>Imagen del fotograma actual.</td></tr>
+          <tr><td>GIF</td><td>Animación en un solo archivo.</td></tr>
+          <tr><td>Secuencia PNG</td><td>Un PNG por fotograma.</td></tr>
+          <tr><td>Spritesheet + JSON</td><td>Todos los fotogramas en una hoja, con datos de etiquetas y slices.</td></tr>
+          <tr><td>Tileset</td><td>Hoja de tiles para mapas.</td></tr>
+          <tr><td>Paquete para motores</td><td>Exportación preparada para Unity, Godot y similares.</td></tr>
+        </table>
+        <p><b>Repetir última exportación</b> vuelve a exportar con los mismos ajustes en un clic.</p>
+        <p>Cada motor tiene su propia forma de importar spritesheets: configura el tamaño de celda según las funciones de tu motor.</p>
+      </section>
+
+      <section class="doc-sec" id="proyectos">
+        <h2><small>12</small>Proyectos y archivos</h2>
+        <p>Los proyectos se guardan en archivos <code>.pfs</code> en tu computador. Se guardan igual en la prueba gratuita y en la versión completa.</p>
+        <div class="doc-note"><strong>No pierdes tu trabajo</strong>Si termina la prueba, tus proyectos siguen en tu equipo. Al activar la versión completa los abres y los exportas.</div>
+        <p>Haz copias de seguridad de tus archivos <code>.pfs</code> en otra carpeta o en la nube, como con cualquier otro trabajo importante.</p>
+      </section>
+
+      <section class="doc-sec" id="atajos">
+        <h2><small>13</small>Atajos de teclado</h2>
+        <table class="doc-table">
+          <tr><th>ATAJO</th><th>ACCIÓN</th></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Deshacer</td></tr>
+          <tr><td><kbd>F6</kbd></td><td>Duplicar fotograma</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>F6</kbd></td><td>Duplicar fotograma con celdas enlazadas</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>K</kbd></td><td>Enlazar celdas</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>L</kbd></td><td>Sección de bucle</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>O</kbd></td><td>Piel de cebolla</td></tr>
+          <tr><td><kbd>F4</kbd></td><td>Vista previa en vivo</td></tr>
+        </table>
+        <p>Todos los atajos se pueden consultar y cambiar desde el diálogo de atajos del programa.</p>
+      </section>
+
+      <section class="doc-sec" id="licencia">
+        <h2><small>14</small>Prueba, compra y licencia</h2>
+        <h3>Prueba gratuita</h3>
+        <p>Dispones de <b>3 días</b> con todas las herramientas y puedes guardar proyectos. No puedes exportar. Al terminar, el programa te avisa y te lleva a la página para comprar.</p>
+        <h3>Versión completa</h3>
+        <p>Pago único, licencia de por vida, con todas las actualizaciones 1.x incluidas. Desbloquea la exportación y quita el límite de tiempo.</p>
+        <h3>Cómo comprar</h3>
+        <ol>
+          <li>En la página principal pulsa <b>Comprar</b> y luego <b>Comprar versión completa</b>.</li>
+          <li>Escribe tu correo: ahí recibirás la clave.</li>
+          <li>Completa el pago en la pasarela segura.</li>
+          <li>Al terminar verás tu clave en pantalla y también te llegará por correo.</li>
+        </ol>
+        <div class="doc-note"><strong>Moneda</strong>El precio se muestra en dólares y la pasarela cobra su equivalente en pesos colombianos (COP). Si pagas con una tarjeta de otro país, tu banco convierte el importe a tu moneda con su propio cambio.</div>
+        <h3>Cómo activar la licencia</h3>
+        <ol>
+          <li>Copia la clave con el botón <b>Copiar clave</b>.</li>
+          <li>En PIXORA Studio abre <b>Ayuda → License / Activate…</b></li>
+          <li>Pega la clave y pulsa <b>Activar</b>.</li>
+        </ol>
+        <p>Se desbloquea todo al instante, sin reinstalar.</p>
+      </section>
+
+      <section class="doc-sec" id="actualizaciones">
+        <h2><small>15</small>Actualizaciones</h2>
+        <p>Cuando hay una versión nueva, el programa te avisa. Descárgala desde la página y ejecútala encima de la anterior: tus proyectos y tu licencia se conservan. Todas las actualizaciones 1.x están incluidas en tu compra.</p>
+      </section>
+
+      <section class="doc-sec" id="problemas">
+        <h2><small>16</small>Solución de problemas</h2>
+        <h3>Windows bloquea el instalador</h3>
+        <p>Pulsa <b>Más información → Ejecutar de todas formas</b>.</p>
+        <h3>No me llegó el correo con la clave</h3>
+        <p>Revisa la carpeta de spam. La clave también se muestra en pantalla al terminar la compra; si la perdiste, escríbenos con el correo que usaste.</p>
+        <h3>La clave no se activa</h3>
+        <p>Cópiala completa, sin espacios al inicio ni al final, y pégala en <b>Ayuda → License / Activate…</b>. Si sigue fallando, escríbenos.</p>
+        <h3>Se acabó la prueba y quiero ver mis proyectos</h3>
+        <p>Tus archivos <code>.pfs</code> siguen en tu computador. Activa la versión completa para abrirlos y exportarlos.</p>
+        <h3>No puedo exportar</h3>
+        <p>La exportación requiere la versión completa. Comprueba en <b>Ayuda → License / Activate…</b> que la licencia esté activada.</p>
+      </section>
+
+      <section class="doc-sec" id="soporte">
+        <h2><small>17</small>Reembolso y soporte</h2>
+        <p><b>Garantía de 7 días:</b> si en los primeros 7 días el programa no te funciona en tu equipo, escríbenos y te devolvemos el pago.</p>
+        <p>Contacto: <a href="mailto:fernando2812932@gmail.com">fernando2812932@gmail.com</a>. Incluye tu correo de compra y, si es un error, una captura de pantalla.</p>
+      </section>
+
+      <footer class="doc-foot">© <span id="y"></span> PIXORA Studio · <a href="index.html">Volver a la página principal</a></footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    (function(){
+      var links = [].slice.call(document.querySelectorAll('#toc a'));
+      var map = {}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting){ links.forEach(function(a){ a.classList.remove('active'); }); var a = map[e.target.id]; if (a) a.classList.add('active'); }
+        });
+      }, {rootMargin:'-20% 0px -70% 0px'});
+      document.querySelectorAll('.doc-sec').forEach(function(s){ io.observe(s); });
+    })();
+  </script>
+</body>
+</html>
