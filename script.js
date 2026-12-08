@@ -231,25 +231,35 @@
     var buy = document.getElementById("buyButton");
     var base = "";
     try{ base = buy ? new URL(buy.href).origin : ""; }catch(e){}
+    var H = {"ngrok-skip-browser-warning":"1"};
 
-    // Descargas reales: las cuenta GitHub
-    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(l){ var t = 0; l.forEach(function(x){ (x.assets||[]).forEach(function(a){ if(a.name === ASSET) t += a.download_count || 0; }); }); put("cntDescargas", fmt(t)); })
-      .catch(function(){});
+    function descargas(){
+      fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100&_=" + Date.now(), {cache:"no-store"})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(l){ var t = 0; l.forEach(function(x){ (x.assets||[]).forEach(function(a){ if(a.name === ASSET) t += a.download_count || 0; }); }); put("cntDescargas", fmt(t)); })
+        .catch(function(){});
+    }
+    function mostrar(d){ put("cntVisitas", fmt(d.visitas)); put("cntCompras", fmt(d.compras)); }
+    function leer(){
+      fetch(base + "/api/contadores?_=" + Date.now(), {cache:"no-store", headers:H})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(mostrar).catch(function(){});
+    }
 
+    descargas();
+    setInterval(descargas, 90000);
     if(!base) return;
-    // Visitas (1 por pestaña/sesión) y compras aprobadas: las cuenta tu servidor
-    var contado = false;
-    try{ contado = sessionStorage.getItem("pixora_visita") === "1"; }catch(e){}
-    var url = base + (contado ? "/api/contadores" : "/api/visita");
-    fetch(url, {method: contado ? "GET" : "POST", headers: {"ngrok-skip-browser-warning":"1"}})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        try{ sessionStorage.setItem("pixora_visita", "1"); }catch(e){}
-        put("cntVisitas", fmt(d.visitas)); put("cntCompras", fmt(d.compras));
-      })
-      .catch(function(){});
+
+    // Una visita nueva se suma si pasaron más de 30 minutos desde la última de este navegador;
+    // al recargar, los números se actualizan igual (y se refrescan solos cada 20 s).
+    var ultima = 0;
+    try{ ultima = parseInt(localStorage.getItem("pixora_visita_t") || "0", 10) || 0; }catch(e){}
+    if(Date.now() - ultima > 30*60*1000){
+      fetch(base + "/api/visita", {method:"POST", cache:"no-store", headers:H})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){ try{ localStorage.setItem("pixora_visita_t", String(Date.now())); }catch(e){} mostrar(d); })
+        .catch(leer);
+    } else { leer(); }
+    setInterval(leer, 20000);
   })();
 
   // El botón de descarga permanece deshabilitado hasta que exista un instalador .exe.
