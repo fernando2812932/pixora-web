@@ -222,5 +222,35 @@
     reveal.forEach(el => io.observe(el));
   }
 
+  /* ---------- Contadores ---------- */
+  (function(){
+    // La dirección del servidor se toma del botón "Comprar": si cambias el túnel en index.html, esto se actualiza solo.
+    var REPO = "fernando2812932/pixora-web", ASSET = "PixoraStudio.exe";
+    var fmt = function(n){ return Number(n).toLocaleString("es-CO"); };
+    var put = function(id, v){ var el = document.getElementById(id); if(el) el.textContent = v; };
+    var buy = document.getElementById("buyButton");
+    var base = "";
+    try{ base = buy ? new URL(buy.href).origin : ""; }catch(e){}
+
+    // Descargas reales: las cuenta GitHub
+    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(l){ var t = 0; l.forEach(function(x){ (x.assets||[]).forEach(function(a){ if(a.name === ASSET) t += a.download_count || 0; }); }); put("cntDescargas", fmt(t)); })
+      .catch(function(){});
+
+    if(!base) return;
+    // Visitas (1 por pestaña/sesión) y compras aprobadas: las cuenta tu servidor
+    var contado = false;
+    try{ contado = sessionStorage.getItem("pixora_visita") === "1"; }catch(e){}
+    var url = base + (contado ? "/api/contadores" : "/api/visita");
+    fetch(url, {method: contado ? "GET" : "POST", headers: {"ngrok-skip-browser-warning":"1"}})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        try{ sessionStorage.setItem("pixora_visita", "1"); }catch(e){}
+        put("cntVisitas", fmt(d.visitas)); put("cntCompras", fmt(d.compras));
+      })
+      .catch(function(){});
+  })();
+
   // El botón de descarga permanece deshabilitado hasta que exista un instalador .exe.
 })();

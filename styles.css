@@ -398,3 +398,8 @@ kbd{display:inline-grid;place-items:center;min-width:27px;height:27px;padding:0 
 .shade-check input{accent-color:var(--mint);width:16px;height:16px}
 .shade-check small{color:#8fa39b;font-size:11px}
 .shade-note{font-size:12px;line-height:1.7;color:#8fa39b;margin:0}
+
+/* Contadores */
+.stats-strip{padding-top:10px;padding-bottom:34px}
+.stats-facts{grid-template-columns:repeat(3,1fr);margin-bottom:0;max-width:none}
+@media(max-width:700px){.stats-facts{grid-template-columns:1fr;gap:22px}.stats-facts .fact{border-left:0;padding-left:0}}
